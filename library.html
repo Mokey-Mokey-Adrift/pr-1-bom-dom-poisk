@@ -13,6 +13,10 @@
     .highlight { background: #fff3b0; }
     .error { color: #c00; }
     .star { color: #e0a800; }
+    .due { color: #666; }
+    #message { min-height: 1.2em; }
+    #my-list li, #history li { margin: 4px 0; }
+    #my-list button, #history select { margin-left: 6px; }
   </style>
 </head>
 <body>
@@ -22,14 +26,17 @@
       <a href="#catalog">Каталог</a>
       <a href="#add">Добавить книгу</a>
       <a href="#my">Мои книги</a>
+      <a href="#history-section">История</a>
     </nav>
-    <p id="auth">Гость. <button id="login-btn" type="button">Войти</button></p>
+    <p id="auth"></p>
   </header>
+
+  <p id="message" class="error" role="status"></p>
 
   <main>
     <section id="login" class="hidden">
       <h2>Вход</h2>
-      <form id="login-form" novalidate>
+      <form id="loginform" novalidate>
         <label>Логин <input name="login" required></label>
         <label>Пароль <input name="password" type="password" required></label>
         <button type="submit">Войти</button>
@@ -142,10 +149,35 @@
 
     <section id="my">
       <h2>Мои книги</h2>
-      <ul id="my-list">
-        <li data-book-id="2">Мастер и Маргарита <span class="due">вернуть до 30.11</span></li>
-        <li data-book-id="3">Солярис <span class="due">вернуть до 05.12</span></li>
-      </ul>
+      <ul id="my-list"></ul>
+
+      <template id="my-book-template">
+        <li data-book-id="">
+          <span class="title"></span>
+          <span class="due"></span>
+          <button class="return" type="button">Вернуть</button>
+        </li>
+      </template>
+    </section>
+
+    <section id="history-section">
+      <h2>История</h2>
+      <ul id="history"></ul>
+
+      <template id="history-template">
+        <li data-loan-id="">
+          <span class="title"></span>
+          <span class="returned"></span>
+          <select class="rating" aria-label="Оценка книги">
+            <option value="">Оценка</option>
+            <option value="1">1</option>
+            <option value="2">2</option>
+            <option value="3">3</option>
+            <option value="4">4</option>
+            <option value="5">5</option>
+          </select>
+        </li>
+      </template>
     </section>
   </main>
 
@@ -153,11 +185,9 @@
     <small>© Городская библиотека, <span id="year">2020</span></small>
   </footer>
 
-  <!-- С раздела 3 подключаем свой скрипт: уберите комментарий и создайте app.js рядом -->
-  <!-- <script src="app.js" defer></script> -->
-    <script src="data.js" defer></script>
-    <script src="lab1.js" defer></script>
-    <script src="lab2.js" defer></script>
-    <script src="scout.js" defer></script>
+  <script src="data.js" defer></script>
+  <script src="library.js" defer></script>
+  <script src="app.js" defer></script>
+  <script src="lab3.js" defer></script>
 </body>
 </html>
