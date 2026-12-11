@@ -25,13 +25,16 @@ class Library {
       }
     }
 
-    const response = await fetch("seed.json");
+    let data;
 
-    if (!response.ok) {
-      throw new Error(`${response.status} ${response.statusText}`);
+    try {
+      data = await $.getJSON("seed.json");
+    } catch (xhr) {
+      throw new Error(
+        xhr.status ? `${xhr.status} ${xhr.statusText}` : "Ошибка загрузки"
+      );
     }
 
-    const data = await response.json();
     this.books = data.books ?? [];
     this.users = data.users ?? [];
     this.loans = data.loans ?? [];
